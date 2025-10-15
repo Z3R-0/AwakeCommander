@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "AwakeCommander (Package)": {
+      "commandName": "MsixPackage",
+      "doNotLaunchApp": true
+    },
+    "AwakeCommander (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

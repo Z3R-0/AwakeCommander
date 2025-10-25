@@ -7,21 +7,18 @@ using Microsoft.CommandPalette.Extensions.Toolkit;
 
 namespace AwakeCommander;
 
-public partial class AwakeCommanderCommandsProvider : CommandProvider
-{
+public partial class AwakeCommanderCommandsProvider : CommandProvider {
     private readonly ICommandItem[] _commands;
 
-    public AwakeCommanderCommandsProvider()
-    {
+    public AwakeCommanderCommandsProvider() {
         DisplayName = "Awake Commander";
         Icon = IconHelpers.FromRelativePath("Assets\\StoreLogo.png");
         _commands = [
-            new CommandItem(new AwakeCommanderPage()) { Title = DisplayName },
+            new CommandItem(new AwakeCommanderPage()) { Title = DisplayName }
         ];
     }
 
-    public override ICommandItem[] TopLevelCommands()
-    {
+    public override ICommandItem[] TopLevelCommands() {
         return _commands;
     }
 

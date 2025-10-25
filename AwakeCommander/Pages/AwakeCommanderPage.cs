@@ -2,6 +2,7 @@
 // The Microsoft Corporation licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for more information.
 
+using AwakeCommander.Commands;
 using Microsoft.CommandPalette.Extensions;
 using Microsoft.CommandPalette.Extensions.Toolkit;
 
@@ -15,12 +16,15 @@ internal sealed partial class AwakeCommanderPage : ListPage {
     }
 
     public override IListItem[] GetItems() {
-        var command = new OpenUrlCommand("https://learn.microsoft.com/windows/powertoys/command-palette/adding-commands");
         return [
-            new ListItem(command)
-        {
-            Title = "Open the Command Palette documentation",
-        }
+            new ListItem(new AwakeHoursCommand(time: 2))
+            {
+                Title = "Keep PC awake for the next 2 hours"
+            },
+            new ListItem(new AwakeHoursCommand(input: "eod"))
+            {
+                Title = "Keep PC awake until 17:00 (5 PM)"
+            }
         ];
     }
 }
